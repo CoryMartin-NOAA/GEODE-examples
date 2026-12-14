@@ -1,0 +1,68 @@
+geode:
+  io pool:
+    max pool size: 1
+
+  inputs:
+    - name: atms_n20
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-atms-n20.yaml"
+
+      expected channel count: 22
+
+    - name: atms_n21
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-atms-n21.yaml"
+
+      expected channel count: 22
+
+    - name: atms_npp
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-atms-npp.yaml"
+
+      expected channel count: 22
+
+    - name: radiosonde
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-radiosonde.yaml"
+
+      expected channel count: 0
+
+    - name: cris_n20
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-cris-n20.yaml"
+
+      expected channel count: 431
+
+    - name: cris_n21
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-cris-n21.yaml"
+
+      expected channel count: 431
+
+    - name: iasi_metop_b
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-iasi-metop-b.yaml"
+
+      expected channel count: 616
+
+    - name: iasi_metop_c
+      obsdatain:
+        engine:
+          type: GEODE
+          query file: "testinput/reader/geode-query-iasi-metop-c.yaml"
+
+      expected channel count: 616

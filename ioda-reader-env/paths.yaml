@@ -1,0 +1,14 @@
+# Paths for IODA GEODE reader development and testing.
+#
+# Replace these with paths appropriate for your environment.
+
+geode:
+  source: /scratch3/NCEPDEV/da/Edward.Givelberg/GEODE
+
+ioda:
+  source: /scratch3/NCEPDEV/da/Edward.Givelberg/i2i/ioda-internal
+  build: /scratch3/NCEPDEV/da/Edward.Givelberg/i2i/ioda-internal-build
+  install: /scratch3/NCEPDEV/da/Edward.Givelberg/i2i/ioda-internal-install
+
+python:
+  venv: /scratch3/NCEPDEV/da/Edward.Givelberg/i2i/ioda-venv-ursa-spack-stack-2.2.0

@@ -1,0 +1,26 @@
+data type: cris_n21
+start time: 2026-09-13T03:00:00Z
+end time: 2026-09-13T09:00:00Z
+
+filters:
+  - variables:
+    # MetaData
+    - MetaData/dateTime
+    - MetaData/fieldOfViewNumber
+    - MetaData/latitude
+    - MetaData/longitude
+    - MetaData/fieldOfRegardNumber
+    - MetaData/satelliteIdentifier
+    - MetaData/sensorChannelNumber
+    - MetaData/sensorAzimuthAngle
+    - MetaData/scanLineNumber
+    - MetaData/sensorScanPosition
+    - MetaData/solarAzimuthAngle
+    - MetaData/solarZenithAngle
+    - MetaData/sensorViewAngle
+    - MetaData/sensorZenithAngle
+
+    # ObsValue
+    - ObsValue/cloudCoverTotal
+    - ObsValue/spectralRadiance
+    - ObsValue/heightOfTopOfCloud

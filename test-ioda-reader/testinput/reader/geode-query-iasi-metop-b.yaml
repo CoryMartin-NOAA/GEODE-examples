@@ -1,0 +1,25 @@
+data type: iasi_metop-b
+start time: 2026-09-13T03:00:00Z
+end time: 2026-09-13T09:00:00Z
+
+filters:
+  - variables:
+    - MetaData/dateTime
+    - MetaData/fieldOfViewNumber
+    - MetaData/latitude
+    - MetaData/instrumentIdentifier
+    - MetaData/longitude
+    - MetaData/qualityFlags
+    - MetaData/scanLineNumber
+    - MetaData/satelliteIdentifier
+    - MetaData/sensorChannelNumber
+    - MetaData/sensorScanPosition
+    - MetaData/sensorZenithAngle
+    - MetaData/solarAzimuthAngle
+    - MetaData/sensorViewAngle
+    - MetaData/sensorAzimuthAngle
+    - MetaData/solarZenithAngle
+    - MetaData/stationElevation
+
+    - ObsValue/cloudFree
+    - ObsValue/spectralRadiance

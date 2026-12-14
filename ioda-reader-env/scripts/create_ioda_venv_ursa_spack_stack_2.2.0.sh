@@ -1,8 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VENV_DIR="${ROOT}/ioda-venv-ursa-spack-stack-2.2.0"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+ENV_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+eval "$(python "${ENV_DIR}/load_paths.py")"
+
+VENV_DIR="${GEODE_VENV_DIR}"
 
 if [[ $# -ne 1 ]]; then
     echo "Usage: $0 /path/to/GEODE"

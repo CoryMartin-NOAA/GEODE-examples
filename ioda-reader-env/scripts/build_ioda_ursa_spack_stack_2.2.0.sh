@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-SOURCE_DIR="${IODA_SOURCE_DIR:-${ROOT}/ioda-internal}"
-BUILD_DIR="${IODA_BUILD_DIR:-${ROOT}/ioda-internal-build}"
-INSTALL_DIR="${IODA_INSTALL_DIR:-${ROOT}/ioda-internal-install}"
+# Load modules and activate the Python environment.
+source "${SCRIPT_DIR}/setup_ioda_env_ursa_spack_stack_2.2.0.sh"
+
+: "${IODA_SOURCE_DIR:?IODA_SOURCE_DIR is not set}"
+
+SOURCE_DIR="$(cd "${IODA_SOURCE_DIR}" && pwd)"
+BUILD_DIR="${IODA_BUILD_DIR:-${SOURCE_DIR}-build}"
+INSTALL_DIR="${IODA_INSTALL_DIR:-${SOURCE_DIR}-install}"
 
 BUILD_TYPE="Release"
 BUILD_JOBS="${BUILD_JOBS:-4}"
@@ -18,9 +23,6 @@ elif [[ $# -gt 0 ]]; then
     echo "Usage: $0 [--install]"
     exit 1
 fi
-
-# Load modules and activate the Python environment.
-source "${ROOT}/setup_ioda_env_ursa_spack_stack_2.2.0.sh"
 
 PYTHON="${VIRTUAL_ENV}/bin/python"
 
@@ -49,6 +51,7 @@ ecbuild \
     -DCMAKE_INSTALL_PREFIX="${INSTALL_DIR}" \
     -DCMAKE_PREFIX_PATH="${oops_ROOT};${jedi_cmake_ROOT};${fckit_ROOT};${eckit_ROOT};${hdf5_ROOT};${netcdf_c_ROOT};${netcdf_cxx4_ROOT}" \
     -DIODA_BUILD_GEODE=ON \
+	-DIODA_BUILD_GEODE_OPERATIONAL_TESTS=ON \
     -DBUILD_PYTHON_BINDINGS=ON \
     -DPython3_EXECUTABLE="${PYTHON}" \
     -Dpybind11_DIR="${PYBIND11_DIR}" \

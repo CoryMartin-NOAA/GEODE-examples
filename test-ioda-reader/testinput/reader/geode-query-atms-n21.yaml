@@ -1,0 +1,19 @@
+data type: atms_n21
+start time: 2026-09-13T03:00:00Z
+end time: 2026-09-13T09:00:00Z
+
+filters:
+  - variables:
+    - MetaData/dateTime
+    - MetaData/heightOfStation
+    - MetaData/satelliteIdentifier
+    - MetaData/sensorChannelNumber
+    - MetaData/sensorViewAngle
+    - MetaData/sensorZenithAngle
+    - MetaData/longitude
+    - MetaData/sensorScanPosition
+    - MetaData/latitude
+    - MetaData/sensorAzimuthAngle
+    - MetaData/solarAzimuthAngle
+    - MetaData/solarZenithAngle
+    - ObsValue/brightnessTemperature

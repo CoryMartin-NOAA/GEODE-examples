@@ -1,0 +1,55 @@
+data type: radiosonde
+start time: 2026-09-13T03:00:00Z
+end time: 2026-09-13T09:00:00Z
+
+filters:
+  - variables:
+    - MetaData/dateTime
+    - MetaData/height
+    - MetaData/latitude
+    - MetaData/prepbufrDataLevelCategory
+    - MetaData/restrictionExpiration
+    - MetaData/stationElevation
+    - MetaData/longitude
+    - MetaData/restrictionFlag
+    - MetaData/pressure
+    - MetaData/stationIdentification
+
+    - ObsType/airTemperature
+    - ObsType/pressure
+    - ObsType/specificHumidity
+    - ObsType/windNorthward
+    - ObsType/virtualTemperature
+    - ObsType/windEastward
+
+    - ObsSubType/virtualTemperature
+    - ObsSubType/specificHumidity
+    - ObsSubType/airTemperature
+    - ObsSubType/windNorthward
+    - ObsSubType/stationPressure
+    - ObsSubType/windEastward
+
+    - ObsError/windEastward
+    - ObsError/specificHumidity
+    - ObsError/stationPressure
+    - ObsError/airTemperature
+    - ObsError/pressure
+    - ObsError/virtualTemperature
+    - ObsError/windNorthward
+
+    - ObsValue/airTemperature
+    - ObsValue/dewPointTemperature
+    - ObsValue/stationPressure
+    - ObsValue/virtualTemperature
+    - ObsValue/windNorthward
+    - ObsValue/specificHumidity
+    - ObsValue/windEastward
+
+    - QualityMarker/airTemperature
+    - QualityMarker/height
+    - QualityMarker/pressure
+    - QualityMarker/stationPressure
+    - QualityMarker/windEastward
+    - QualityMarker/specificHumidity
+    - QualityMarker/windNorthward
+    - QualityMarker/virtualTemperature

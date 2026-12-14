@@ -1,45 +1,25 @@
 # GEODE-examples
-Repository containing useful scripts, notebooks, etc. for GEODE that probably shouldn't live in the main repo
 
-## Building IODA with GEODE support on Ursa
+Repository containing useful scripts, notebooks, examples, and other supporting materials for GEODE that probably shouldn't live in the main GEODE repository.
 
-The following scripts provide a reproducible build environment for the IODA GEODE reader using NOAA's Spack-stack 2.2.0 environment with Intel oneAPI.
+## Contents
 
-### Requirements
+### `ioda-reader-env/`
 
-- Access to NOAA Ursa.
-- Spack-stack 2.2.0, Intel oneAPI 2025.3.1.
-- A local checkout of the GEODE repository.
+Scripts and configuration for setting up the development environment and building IODA with GEODE support.
 
-### Build
+Currently includes build instructions for NOAA Ursa using Spack-stack 2.2.0 and Intel oneAPI.
 
-Create the Python virtual environment and install GEODE and the synthetic-test dependency (Icechunk):
+See [`ioda-reader-env/README.md`](ioda-reader-env/README.md) for configuration and build instructions.
 
-```bash
-./create_ioda_venv_ursa_spack_stack_2.2.0.sh /path/to/GEODE
-```
+### `test-ioda-reader/`
 
-Configure the environment and build the IODA GEODE reader and synthetic reader tests:
+Operational test configurations and scripts for testing the IODA GEODE reader with different observation datasets and instruments.
 
-```bash
-./build_ioda_ursa_spack_stack_2.2.0.sh
-```
+Current test coverage includes ATMS, CrIS, IASI, and radiosonde observations.
 
-or
+See [`test-ioda-reader/README.md`](test-ioda-reader/README.md) for instructions on running the tests.
 
-```bash
-IODA_SOURCE_DIR="$PWD/ioda-test" IODA_BUILD_DIR="$PWD/ioda-test-build" IODA_INSTALL_DIR="$PWD/ioda-test-install" ./build_ioda_ursa_spack_stack_2.2.0.sh
-```
+## Contributing
 
-
-To install the build:
-
-```bash
-./build_ioda_ursa_spack_stack_2.2.0.sh --install
-```
-
-The environment can also be loaded independently in an interactive shell:
-
-```bash
-source ./setup_ioda_env_ursa_spack_stack_2.2.0.sh
-```
+This repository is intended for supporting GEODE development. Materials here may eventually be incorporated into the main GEODE repository when appropriate.

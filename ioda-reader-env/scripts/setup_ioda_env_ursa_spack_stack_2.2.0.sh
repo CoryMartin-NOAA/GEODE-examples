@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VENV_DIR="${ROOT}/ioda-venv-ursa-spack-stack-2.2.0"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+ENV_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+eval "$(python "${ENV_DIR}/load_paths.py")"
+
+VENV_DIR="${GEODE_VENV_DIR}"
 
 # Start from a clean module environment.
 if declare -F deactivate >/dev/null 2>&1; then
